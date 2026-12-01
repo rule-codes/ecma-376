@@ -1,0 +1,13 @@
+# .github/metadata.yaml
+description: "Swift implementation of ECMA-376: Office Open XML File Formats (ISO/IEC 29500)."
+topics:
+  - standards
+  - ecma
+  - ecma-376
+  - office-open-xml
+  - docx
+  - xlsx
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
