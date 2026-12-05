@@ -1,4 +1,4 @@
-import RFC_3986
+import IETF_RFC_3986
 
 extension ECMA.`376`.Part.Name {
     public var relationships: ECMA.`376`.Part.Name {

@@ -30,7 +30,7 @@ let package = Package(
                 .product(name: "ECMA", package: "ecma"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "ISO 21320", package: "iso-21320"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "W3C XML", package: "w3c-xml"),
             ]
         ),
