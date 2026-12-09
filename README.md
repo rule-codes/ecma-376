@@ -1,6 +1,6 @@
 # ecma-376
 
-Use this package when you need to read the text of a .docx document or the cell values of an .xlsx workbook, following ECMA-376 (Office Open XML, also ISO/IEC 29500). It reads only; it doesn't write files. Open the file with `ECMA.`376`.Package`, then read it with `ECMA.`376`.Wordprocessing.Document` or `ECMA.`376`.Spreadsheet.Workbook`. For the ZIP archive or the XML on their own, use swift-iso-21320 or swift-w3c-xml.
+Use this package when you need to read the text of a .docx document or the cell values of an .xlsx workbook, following ECMA-376 (Office Open XML, also ISO/IEC 29500). It reads only; it doesn't write files. Open the file with `ECMA.`376`.Package`, then read it with `ECMA.`376`.Wordprocessing.Document` or `ECMA.`376`.Spreadsheet.Workbook`. For the ZIP archive or the XML on their own, use iso-21320 or w3c-xml.
 
 ## Laws
 
