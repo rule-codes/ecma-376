@@ -12,7 +12,11 @@ extension ECMA.`376`.Wordprocessing {
 
 extension ECMA.`376`.Wordprocessing.Run {
     public var text: String {
-        content.map(\.text).joined()
+        var text = ""
+        for content in content {
+            text += content.text
+        }
+        return text
     }
 
     public var textboxes: [[ECMA.`376`.Wordprocessing.Block]] {
