@@ -54,7 +54,7 @@ extension `ECMA.376.Spreadsheet.Workbook Tests`.Test {
         var archive = ISO.`21320`.Archive()
         for entry in entries {
             do throws(ISO.`21320`.Archive.Error) {
-                try archive.add(path: entry.path, content: entry.content)
+                try archive.add(path: ISO.`21320`.Name(entry.path), content: entry.content)
             } catch {
                 preconditionFailure("fixture entry \(entry.path) is not archivable: \(error)")
             }

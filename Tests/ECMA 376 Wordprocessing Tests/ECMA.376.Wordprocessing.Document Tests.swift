@@ -33,14 +33,14 @@ extension `ECMA.376.Wordprocessing.Document Tests`.Test {
     static func document(
         _ body: String,
         relationships: [(id: String, kind: String, target: String)] = [],
-        parts: [(path: String, content: String)] = []
+        parts: [(path: ISO.`21320`.Name, content: String)] = []
     ) throws(ECMA.`376`.Package.Error) -> ECMA.`376`.Wordprocessing.Document {
         let listed = relationships.map { relationship in
             "<Relationship Id=\"\(relationship.id)\" "
                 + "Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/\(relationship.kind)\" "
                 + "Target=\"\(relationship.target)\"/>"
         }.joined()
-        let entries: [(path: String, content: String)] =
+        let entries: [(path: ISO.`21320`.Name, content: String)] =
             [
                 (path: "_rels/.rels", content: Self.main),
                 (
@@ -174,10 +174,11 @@ extension `ECMA.376.Wordprocessing.Document Tests`.Test.`Edge Case` {
 
     @Test func `a main part that is no document is refused by its root element`() throws {
         var archive = ISO.`21320`.Archive()
-        for entry in [
+        let entries: [(path: ISO.`21320`.Name, content: String)] = [
             (path: "_rels/.rels", content: `ECMA.376.Wordprocessing.Document Tests`.Test.main),
             (path: "word/document.xml", content: "<w:styles xmlns:w=\"urn:w\"/>"),
-        ] {
+        ]
+        for entry in entries {
             do throws(ISO.`21320`.Archive.Error) {
                 try archive.add(path: entry.path, content: entry.content)
             } catch {

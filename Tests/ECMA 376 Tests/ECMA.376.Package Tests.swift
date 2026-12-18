@@ -13,7 +13,7 @@ extension `ECMA.376.Package Tests` {
 }
 
 extension `ECMA.376.Package Tests`.Test {
-    static func package(_ parts: [(path: String, content: String)]) throws(ECMA.`376`.Package.Error) -> ECMA.`376`.Package {
+    static func package(_ parts: [(path: ISO.`21320`.Name, content: String)]) throws(ECMA.`376`.Package.Error) -> ECMA.`376`.Package {
         var archive = ISO.`21320`.Archive()
         for part in parts {
             do throws(ISO.`21320`.Archive.Error) {

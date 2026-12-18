@@ -17,7 +17,7 @@ extension ECMA.`376`.Package {
     }
 
     public var names: [ECMA.`376`.Part.Name] {
-        directory.entries.map { ECMA.`376`.Part.Name($0.path) }
+        directory.entries.map { ECMA.`376`.Part.Name(String(describing: $0.path)) }
     }
 
     public func contains(_ name: ECMA.`376`.Part.Name) -> Bool {
@@ -34,6 +34,6 @@ extension ECMA.`376`.Package {
     }
 
     func entry(_ name: ECMA.`376`.Part.Name) -> ISO.`21320`.Archive.Directory.Entry? {
-        directory.entries.first { ECMA.`376`.Part.Name($0.path) == name }
+        directory.entries.first { ECMA.`376`.Part.Name(String(describing: $0.path)) == name }
     }
 }
