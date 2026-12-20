@@ -18,12 +18,13 @@ extension ECMA.`376`.Spreadsheet.Workbook {
         guard workbook.name.local == "workbook" else { throw .unexpected(workbook.name.qualified) }
         let relationships = try package.relationships(of: main)
         let strings = try Self.strings(in: package, from: main, relationships: relationships)
+        let relationshipByID = Dictionary(relationships.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let sheets = try (workbook.child("sheets")?.children("sheet") ?? []).map {
             sheet throws(ECMA.`376`.Package.Error) -> ECMA.`376`.Spreadsheet.Worksheet? in
             guard
                 let name = sheet.attribute("name"),
                 let id = sheet.attribute(local: "id"),
-                let relationship = relationships.first(where: { $0.id == id })
+                let relationship = relationshipByID[id]
             else { throw .unexpected(sheet.name.qualified) }
             guard relationship.kind == .worksheet else { return nil }
             let worksheet = try package.markup(try main.resolve(relationship.target))

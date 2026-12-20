@@ -16,8 +16,9 @@ extension ECMA.`376`.Wordprocessing.Document.Source {
         root: String
     ) throws(ECMA.`376`.Package.Error) -> [[ECMA.`376`.Wordprocessing.Block]] {
         var names: [ECMA.`376`.Part.Name] = []
+        let relationshipByID = Dictionary(relationships.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         for id in Self.references(element, in: body) {
-            guard let relationship = relationships.first(where: { $0.id == id }) else { throw .unexpected(element) }
+            guard let relationship = relationshipByID[id] else { throw .unexpected(element) }
             let name = try main.resolve(relationship.target)
             if !names.contains(name) { names.append(name) }
         }
