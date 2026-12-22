@@ -32,12 +32,14 @@ extension ECMA.`376`.Spreadsheet {
     }
 
     static func text(_ element: W3C.XML.Element) -> String {
-        element.children.map { child in
+        var text = ""
+        for child in element.children {
             switch child.name.local {
-            case "t": child.textContent
-            case "r": child.child("t")?.textContent ?? ""
-            default: ""
+            case "t": text += child.textContent
+            case "r": text += child.child("t")?.textContent ?? ""
+            default: break
             }
-        }.joined()
+        }
+        return text
     }
 }
