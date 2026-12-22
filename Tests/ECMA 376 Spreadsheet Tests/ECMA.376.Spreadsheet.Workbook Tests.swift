@@ -19,7 +19,9 @@ extension `ECMA.376.Spreadsheet.Workbook Tests`.Test {
     static func workbook(
         sheets: [(name: String, kind: String, target: String)],
         strings: String? = nil,
-        parts: [(path: String, content: String)]
+        parts: [(path: String, content: String)],
+        relationships: String = "",
+        sheetList: Bool = true
     ) throws(ECMA.`376`.Package.Error) -> ECMA.`376`.Spreadsheet.Workbook {
         let base = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
         let listed = sheets.enumerated().map { index, sheet in
@@ -43,12 +45,12 @@ extension `ECMA.376.Spreadsheet.Workbook Tests`.Test {
                     path: "xl/workbook.xml",
                     content: "<workbook xmlns=\"\(Self.namespace)\" "
                         + "xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">"
-                        + "<sheets>\(listed)</sheets></workbook>"
+                        + (sheetList ? "<sheets>\(listed)</sheets>" : "") + "</workbook>"
                 ),
                 (
                     path: "xl/_rels/workbook.xml.rels",
                     content: "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
-                        + related + shared + "</Relationships>"
+                        + related + shared + relationships + "</Relationships>"
                 ),
             ] + (strings.map { [(path: "xl/sharedStrings.xml", content: $0)] } ?? []) + parts
         var archive = ISO.`21320`.Archive()
@@ -184,5 +186,33 @@ extension `ECMA.376.Spreadsheet.Workbook Tests`.Test.`Edge Case` {
                 parts: [("xl/worksheets/sheet1.xml", "<styleSheet/>")]
             )
         }
+    }
+}
+
+extension `ECMA.376.Spreadsheet.Workbook Tests`.Test.`Edge Case` {
+    @Test func `a workbook without a sheet list has no sheets, and a sheet without data no rows`() throws {
+        let none = try `ECMA.376.Spreadsheet.Workbook Tests`.Test.workbook(sheets: [], parts: [], sheetList: false)
+        #expect(none.sheets.isEmpty)
+        let empty = try `ECMA.376.Spreadsheet.Workbook Tests`.Test.workbook(
+            sheets: [("Blad1", "worksheet", "worksheets/sheet1.xml")],
+            parts: [("xl/worksheets/sheet1.xml", "<worksheet xmlns=\"\(`ECMA.376.Spreadsheet.Workbook Tests`.Test.namespace)\"/>")]
+        )
+        #expect(empty.sheets.map(\.rows.count) == [0])
+    }
+
+    @Test func `the first relationship with an id wins and a run of text without text adds nothing`() throws {
+        let namespace = `ECMA.376.Spreadsheet.Workbook Tests`.Test.namespace
+        let workbook = try `ECMA.376.Spreadsheet.Workbook Tests`.Test.workbook(
+            sheets: [("Blad1", "worksheet", "worksheets/sheet1.xml")],
+            strings: "<sst xmlns=\"\(namespace)\"><si><r/><r><t>Huur</t></r></si></sst>",
+            parts: [
+                (
+                    "xl/worksheets/sheet1.xml",
+                    `ECMA.376.Spreadsheet.Workbook Tests`.Test.sheet("<row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row>")
+                )
+            ],
+            relationships: "<Relationship Id=\"rId1\" Type=\"unused\" Target=\"elsewhere.xml\"/>"
+        )
+        #expect(workbook.sheets[0].rows[0].cells.map(\.value) == [.text("Huur")])
     }
 }

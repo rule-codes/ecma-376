@@ -191,3 +191,30 @@ extension `ECMA.376.Wordprocessing.Document Tests`.Test.`Edge Case` {
         }
     }
 }
+
+extension `ECMA.376.Wordprocessing.Document Tests`.Test.`Edge Case` {
+    @Test func `content controls without content and alternates without a choice are read as far as they go`() throws {
+        let box = "<w:txbxContent><w:p><w:r><w:t>Postbus 1</w:t></w:r></w:p></w:txbxContent>"
+        let document = try `ECMA.376.Wordprocessing.Document Tests`.Test.document(
+            """
+            <w:sdt/><w:p><w:sdt/><w:sdt><w:sdtContent><w:r><w:t>Aan</w:t></w:r></w:sdtContent></w:sdt>\
+            <w:r><mc:AlternateContent><mc:Fallback><w:pict><v:shape><v:textbox>\(box)</v:textbox></v:shape></w:pict></mc:Fallback>\
+            </mc:AlternateContent></w:r><w:r><mc:AlternateContent/></w:r></w:p>
+            """
+        )
+        #expect(`ECMA.376.Wordprocessing.Document Tests`.Test.texts(document.body) == ["Aan", "Postbus 1"])
+        #expect(document.body.first?.paragraphs.first?.runs.first?.text == "Aan")
+    }
+
+    @Test func `the first relationship with an id wins and a reference without an id is passed over`() throws {
+        let header = { (text: String) in
+            "<w:hdr \(`ECMA.376.Wordprocessing.Document Tests`.Test.namespaces)><w:p><w:r><w:t>\(text)</w:t></w:r></w:p></w:hdr>"
+        }
+        let document = try `ECMA.376.Wordprocessing.Document Tests`.Test.document(
+            "<w:sectPr><w:headerReference w:type=\"first\"/><w:headerReference w:type=\"default\" r:id=\"rId1\"/></w:sectPr>",
+            relationships: [("rId1", "header", "header1.xml"), ("rId1", "header", "header2.xml")],
+            parts: [("word/header1.xml", header("Eerste")), ("word/header2.xml", header("Tweede"))]
+        )
+        #expect(document.headers.map { `ECMA.376.Wordprocessing.Document Tests`.Test.texts($0.blocks) } == [["Eerste"]])
+    }
+}

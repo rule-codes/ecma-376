@@ -2,7 +2,7 @@ import IETF_RFC_3986
 
 extension ECMA.`376`.Part.Name {
     public var relationships: ECMA.`376`.Part.Name {
-        let slash = value.lastIndex(of: "/") ?? value.startIndex
+        guard let slash = value.lastIndex(of: "/") else { preconditionFailure() }
         return ECMA.`376`.Part.Name(value[...slash] + "_rels/" + value[value.index(after: slash)...] + ".rels")
     }
 
