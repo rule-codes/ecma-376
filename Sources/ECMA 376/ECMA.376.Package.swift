@@ -37,3 +37,6 @@ extension ECMA.`376`.Package {
         directory.entries.first { ECMA.`376`.Part.Name(String(describing: $0.path)) == name }
     }
 }
+
+extension ECMA.`376`.Package: Swift.Equatable {}
+extension ECMA.`376`.Package: Swift.Hashable {}
