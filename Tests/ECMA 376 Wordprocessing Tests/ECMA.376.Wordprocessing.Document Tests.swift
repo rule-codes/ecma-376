@@ -1,7 +1,7 @@
 import Byte
 import ECMA_376
 import ECMA_376_Wordprocessing
-import ISO_21320
+import ISO_21320_1
 import Testing
 
 enum `ECMA.376.Wordprocessing.Document Tests` {}
@@ -33,14 +33,14 @@ extension `ECMA.376.Wordprocessing.Document Tests`.Test {
     static func document(
         _ body: String,
         relationships: [(id: String, kind: String, target: String)] = [],
-        parts: [(path: ISO.`21320`.Name, content: String)] = []
+        parts: [(path: ISO.`21320`.`1`.Name, content: String)] = []
     ) throws(ECMA.`376`.Package.Error) -> ECMA.`376`.Wordprocessing.Document {
         let listed = relationships.map { relationship in
             "<Relationship Id=\"\(relationship.id)\" "
                 + "Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/\(relationship.kind)\" "
                 + "Target=\"\(relationship.target)\"/>"
         }.joined()
-        let entries: [(path: ISO.`21320`.Name, content: String)] =
+        let entries: [(path: ISO.`21320`.`1`.Name, content: String)] =
             [
                 (path: "_rels/.rels", content: Self.main),
                 (
@@ -53,9 +53,9 @@ extension `ECMA.376.Wordprocessing.Document Tests`.Test {
                         + listed + "</Relationships>"
                 ),
             ] + parts
-        var archive = ISO.`21320`.Archive()
+        var archive = ISO.`21320`.`1`.Archive()
         for entry in entries {
-            do throws(ISO.`21320`.Archive.Error) {
+            do throws(ISO.`21320`.`1`.Archive.Error) {
                 try archive.add(path: entry.path, content: entry.content)
             } catch {
                 preconditionFailure("fixture entry \(entry.path) is not archivable: \(error)")
@@ -173,13 +173,13 @@ extension `ECMA.376.Wordprocessing.Document Tests`.Test.`Edge Case` {
     }
 
     @Test func `a main part that is no document is refused by its root element`() throws {
-        var archive = ISO.`21320`.Archive()
-        let entries: [(path: ISO.`21320`.Name, content: String)] = [
+        var archive = ISO.`21320`.`1`.Archive()
+        let entries: [(path: ISO.`21320`.`1`.Name, content: String)] = [
             (path: "_rels/.rels", content: `ECMA.376.Wordprocessing.Document Tests`.Test.main),
             (path: "word/document.xml", content: "<w:styles xmlns:w=\"urn:w\"/>"),
         ]
         for entry in entries {
-            do throws(ISO.`21320`.Archive.Error) {
+            do throws(ISO.`21320`.`1`.Archive.Error) {
                 try archive.add(path: entry.path, content: entry.content)
             } catch {
                 preconditionFailure("fixture entry \(entry.path) is not archivable: \(error)")

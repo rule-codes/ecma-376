@@ -1,6 +1,6 @@
 import Byte
 import ECMA_376
-import ISO_21320
+import ISO_21320_1
 import Testing
 
 enum `ECMA.376.Package Tests` {}
@@ -13,10 +13,10 @@ extension `ECMA.376.Package Tests` {
 }
 
 extension `ECMA.376.Package Tests`.Test {
-    static func package(_ parts: [(path: ISO.`21320`.Name, content: String)]) throws(ECMA.`376`.Package.Error) -> ECMA.`376`.Package {
-        var archive = ISO.`21320`.Archive()
+    static func package(_ parts: [(path: ISO.`21320`.`1`.Name, content: String)]) throws(ECMA.`376`.Package.Error) -> ECMA.`376`.Package {
+        var archive = ISO.`21320`.`1`.Archive()
         for part in parts {
-            do throws(ISO.`21320`.Archive.Error) {
+            do throws(ISO.`21320`.`1`.Archive.Error) {
                 try archive.add(path: part.path, content: part.content)
             } catch {
                 preconditionFailure("fixture entry \(part.path) is not archivable: \(error)")
