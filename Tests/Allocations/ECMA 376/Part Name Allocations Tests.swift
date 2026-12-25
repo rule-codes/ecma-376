@@ -8,7 +8,7 @@
 
         @Test
         func `a resolved target parses and resolves the part name as a URI`() {
-            Self.record("ECMA.`376`.Part.Name.resolve(_:)", expected: 26) {
+            Self.record("ECMA.`376`.`2`.Part.Name.resolve(_:)", expected: 9) {
                 do throws(ECMA.`376`.Package.Error) {
                     Benchmark.consume(try Self.document.resolve("styles.xml"))
                 } catch {}
