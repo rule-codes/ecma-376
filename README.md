@@ -1,6 +1,6 @@
 # ecma-376
 
-Use this package when you write a Swift package for a part of ECMA-376 (Office Open XML, also ISO/IEC 29500) and need the shared namespace to put it in.
+Use this package when you need to read the text of a .docx document or the cell values of an .xlsx workbook, following ECMA-376 (Office Open XML, also ISO/IEC 29500).
 
 Class: standard.
 
