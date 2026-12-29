@@ -1,10 +1,12 @@
 # ecma-376
 
+An independent implementation of ECMA 376. Not affiliated with, endorsed by or certified by Ecma International.
+
 Use this package when you need to read the text of a .docx document or the cell values of an .xlsx workbook, following ECMA-376 (Office Open XML, also ISO/IEC 29500).
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
