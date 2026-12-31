@@ -15,13 +15,13 @@ let package = Package(
         .library(name: "ECMA 376", targets: ["ECMA 376"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ecma", branch: "main")
+        .package(url: "https://github.com/rule-codes/ecma-publications", branch: "main")
     ],
     targets: [
         .target(
             name: "ECMA 376",
             dependencies: [
-                .product(name: "ECMA", package: "ecma")
+                .product(name: "ECMA", package: "ecma-publications")
             ]
         ),
         .testTarget(
